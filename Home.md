@@ -9,6 +9,8 @@ For a request that results in a HAPI 1201 error, the server should ideally respo
 HTTP/1.1 200 HAPI 1201: OK - no data
 ```
 
+(This message is what is recommended in the [spec](https://github.com/hapi-server/data-specification/blob/master/hapi-dev/HAPI-data-access-spec-dev.md#appendix-b-json-object-of-hapi-response-and-error-codes).)
+
 Most HTTP servers will respond with the default of
 
 ```
@@ -20,8 +22,10 @@ If possible, the server should modify the message that follows the status code 2
 For a request that results in a HAPI 14xx error the server should ideally respond with an HTTP header with a first line of, e.g.,
 
 ```
-HTTP/1.1 400 Bad Request HAPI 1406
+HTTP/1.1 400 HAPI error 1406: unknown dataset id
 ```
+
+(This message is what is recommended in the [spec](https://github.com/hapi-server/data-specification/blob/master/hapi-dev/HAPI-data-access-spec-dev.md#appendix-b-json-object-of-hapi-response-and-error-codes).)
 
 instead of the typical default of
 
