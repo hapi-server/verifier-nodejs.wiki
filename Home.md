@@ -23,8 +23,8 @@ The motivation for this is that some HTTP clients will not return the response b
 
 The verifier makes two types of data requests
 
-# A request with a time range that spans 1 millisecond and starts at `startDate` (or `sampleStartDate` if given). The verifier expects the server to return no data and also wants the optional `HAPI 1201` (see below) in the HTTP status message.
-# A request with a time range from `sampleStartDate` to `sampleStopDate` (if not given, `sampleStartDate` to `sampleStartDate + 1 day` is used). The verifier expects the server to return data and not have `HAPI 1201` in the HTTP status message.
+1. A request with a time range that spans 1 millisecond and starts at `startDate` (or `sampleStartDate` if given). The verifier expects the server to return no data and also wants the optional `HAPI 1201` (see below) in the HTTP status message.
+2. A request with a time range from `sampleStartDate` to `sampleStopDate` (if not given, `sampleStartDate` to `sampleStartDate + 1 day` is used). The verifier expects the server to return data and not have `HAPI 1201` in the HTTP status message.
 
 If the verifier's expectations are not met, a warning is generated. It is possible for the first warning to be generated erroneously; in this case, it can be ignored (but a test for a `1201` response will not be made). If the warning is due to the second condition, either add `sampleStartDate` and `sampleStopDate` to the HAPI metadata or modify the verifier request URL to include a `start` and `stop` (when given, these will be used in place of `sampleStartDate` and `sampleStopDate`).
 
